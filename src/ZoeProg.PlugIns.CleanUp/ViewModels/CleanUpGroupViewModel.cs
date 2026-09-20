@@ -13,8 +13,6 @@ public class CleanUpGroupViewModel : BindableBase
 {
 
     private bool isChecked;
-    private string group;
-    private string fullPath;
 
     public bool IsChecked
     {

@@ -33,7 +33,7 @@ public class HomeViewModel : BindableBase, IPlugin
     /// <summary>
     /// Gets or sets the CommandParameter.
     /// </summary>
-    public Type CommandParameter { get; set; }
+    public Type? CommandParameter { get; set; }
 
     /// <summary>
     /// Gets or sets the Description.
@@ -58,6 +58,6 @@ public class HomeViewModel : BindableBase, IPlugin
     /// <summary>
     /// Gets or sets the NavigatePath.
     /// </summary>
-    public string NavigatePath { get; set; }
+    public string? NavigatePath { get; set; }
 
 }

@@ -19,7 +19,10 @@
     <ProjectReference Include="..\ZoeProg.Infrastructure\ZoeProg.Infrastructure.csproj" />
   </ItemGroup>
 
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="xcopy &quot;$(TargetDir)*.*&quot; &quot;$(SolutionDir)\$(SolutionName)\$(OutDir)&quot; /Y" />
+  <Target Name="CopyPluginToMainBin" AfterTargets="Build">
+    <ItemGroup>
+      <PluginOutputFiles Include="$(TargetDir)**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PluginOutputFiles)" DestinationFolder="$(SolutionDir)ZoeProg\bin\$(Configuration)\$(TargetFramework)\%(RecursiveDir)" SkipUnchangedFiles="true" Condition="Exists('$(SolutionDir)ZoeProg')" />
   </Target>
 </Project>

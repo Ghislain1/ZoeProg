@@ -17,9 +17,11 @@
     <ProjectReference Include="..\ZoeProg.Core\ZoeProg.Core.csproj" />
   </ItemGroup>
 
-  <PropertyGroup>
-    <!--   <PostBuildEvent>xcopy "$(TargetDir)*.*" "$(SolutionDir)\$(SolutionName)\$(OutDir)" /Y</PostBuildEvent> -->
-    <PostBuildEvent>xcopy "$(TargetDir)*.*" "$(SolutionDir)\$(SolutionName)\bin\Debug\net8.0-windows\" /Y</PostBuildEvent>
-  </PropertyGroup>
+  <Target Name="CopyPluginToMainBin" AfterTargets="Build">
+    <ItemGroup>
+      <PluginOutputFiles Include="$(TargetDir)**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PluginOutputFiles)" DestinationFolder="$(SolutionDir)ZoeProg\bin\$(Configuration)\$(TargetFramework)\%(RecursiveDir)" SkipUnchangedFiles="true" Condition="Exists('$(SolutionDir)ZoeProg')" />
+  </Target>
 
 </Project>

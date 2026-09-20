@@ -104,11 +104,11 @@ public class CleanUpViewModel : BindableBase, IPlugin
         this.Items.Clear();
         foreach (var demoFolder in this.GroupCollection.Where(i => i.IsChecked && i.FullPath is not null))
         {
-            var filesToClean = await this.cleanupService.GetAllAsync(demoFolder.FullPath, this.cancellationTokenSource.Token);
+            var filesToClean = await this.cleanupService.GetAllAsync(demoFolder.FullPath!, this.cancellationTokenSource.Token);
 
             foreach (var item in filesToClean)
             {
-                this.Items.Add(new CleanUpItemViewModel(item, demoFolder.GroupName));
+                this.Items.Add(new CleanUpItemViewModel(item, demoFolder.GroupName ?? string.Empty));
             }
         }
         await controller.CloseAsync();
@@ -196,7 +196,7 @@ public class CleanUpViewModel : BindableBase, IPlugin
     /// <summary>
     /// Gets or sets the NavigatePath.
     /// </summary>
-    public string NavigatePath { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public string? NavigatePath { get; set; }
 
     /// <summary>
     /// Gets the ScanCommand.

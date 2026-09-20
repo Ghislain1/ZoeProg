@@ -27,7 +27,7 @@ public class CleanUpItemViewModel : BindableBase
 
         }
     }
-    private string group;
+    private string group = string.Empty;
     public string Group
     {
         get

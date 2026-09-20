@@ -32,17 +32,17 @@ public interface IPlugin
     /// <summary>
     /// Gets or sets the Command.
     /// </summary>
-    ICommand Command { get; set; }
+    ICommand? Command { get; set; }
 
     /// <summary>
     /// Gets or sets the CommandParameter.
     /// </summary>
-    Type CommandParameter { get; set; }
+    Type? CommandParameter { get; set; }
 
     /// <summary>
     /// Gets or sets the Description. for tooltip
     /// </summary>
-    string Description { get; }
+    string? Description { get; }
 
     /// <summary>
     /// Gets or sets a value indicating whether IsSelected.
@@ -52,17 +52,17 @@ public interface IPlugin
     /// <summary>
     /// Gets or sets the Kind To interact with Material Design PackIcon.
     /// </summary>
-    string Kind { get; }
+    string? Kind { get; }
 
     /// <summary>
     /// Gets or sets the Label.
     /// </summary>
-    string Header { get; }
+    string? Header { get; }
 
     /// <summary>
     /// Gets or sets the NavigatePath.
     /// </summary>
-    string NavigatePath { get; set; }
+    string? NavigatePath { get; set; }
 
 
 }

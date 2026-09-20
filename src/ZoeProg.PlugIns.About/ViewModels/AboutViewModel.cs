@@ -30,12 +30,12 @@ public class AboutViewModel : BindableBase, IPlugin
     /// <summary>
     /// Gets or sets the Command.
     /// </summary>
-    public ICommand Command { get; set; }
+    public ICommand? Command { get; set; }
 
     /// <summary>
     /// Gets or sets the CommandParameter.
     /// </summary>
-    public Type CommandParameter { get; set; }
+    public Type? CommandParameter { get; set; }
 
     /// <summary>
     /// Gets or sets the Description.
@@ -64,7 +64,7 @@ public class AboutViewModel : BindableBase, IPlugin
     /// <summary>
     /// Gets or sets the NavigatePath.
     /// </summary>
-    public string NavigatePath { get; set; }
+    public string? NavigatePath { get; set; }
 
 
 
