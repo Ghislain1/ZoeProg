@@ -11,7 +11,8 @@
 # Packages folder
 Package
 
-
+# WinDdg
+*.dmp
 
 # User-specific files
 *.suo
