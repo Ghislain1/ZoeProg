@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <Description>Audit library which is responsible for loading Audit features </Description>
     <Title>Audit function for ZoeProg</Title>
     <UseWPF>true</UseWPF>

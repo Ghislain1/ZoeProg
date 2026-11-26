@@ -1,7 +1,7 @@
 ﻿# ZoeProg - Project Context
 
 ## Stack
-- .NET 8 WPF desktop app (`net8.0-windows`, `UseWPF=true`)
+- .NET 10 WPF desktop app (`net10.0-windows`, `UseWPF=true`)
 - Prism 8 + Unity DI (`Prism.Unity`, `PrismApplication`, `IModule`)
 - UI: MahApps.Metro, MaterialDesignThemes, MaterialDesignColors
 - Solution: `src/ZoeProg.sln`; main app: `src/ZoeProg/ZoeProg.csproj`
