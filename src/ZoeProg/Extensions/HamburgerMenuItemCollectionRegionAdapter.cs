@@ -9,7 +9,7 @@ namespace ZoeProg.Extensions
 {
     using System.Windows.Controls;
     using MahApps.Metro.Controls;
-    using Prism.Regions;
+    using Prism.Navigation.Regions;
     using ZoeProg.Core;
 
     /// <summary>

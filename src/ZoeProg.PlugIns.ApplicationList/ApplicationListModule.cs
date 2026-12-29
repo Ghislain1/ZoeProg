@@ -9,7 +9,7 @@
 namespace ZoeProg.PlugIns.ApplicationList;
 using Prism.Ioc;
 using Prism.Modularity;
-using Prism.Regions;
+using Prism.Navigation.Regions;
 using ZoeProg.Core.Constants;
 using System;
 using ZoeProg.PlugIns.ApplicationList.Services;
