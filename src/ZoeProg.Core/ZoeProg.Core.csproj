@@ -10,4 +10,8 @@
     <Folder Include="Events\" />
     <Folder Include="Commands\" />
   </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Net.Http.WinHttpHandler" Version="10.0.5" />
+  </ItemGroup>
 </Project>

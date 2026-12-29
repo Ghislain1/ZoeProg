@@ -14,7 +14,7 @@
 
   <ItemGroup>
     <PackageReference Include="Ghis.Powershell.Lib" Version="2026.0.5" />
-    <PackageReference Include="Ghis.PowershellLib" Version="1.0.2" />
+
     <PackageReference Include="MahApps.Metro" Version="2.4.11" />
     <PackageReference Include="MahApps.Metro.IconPacks.Material" Version="6.2.1" />
     <PackageReference Include="MaterialDesignColors" Version="5.4.0" />
@@ -26,6 +26,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="System.Net.Http.WinHttpHandler" Version="10.0.5" />
   </ItemGroup>
 
   <ItemGroup>
