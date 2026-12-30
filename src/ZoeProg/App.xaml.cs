@@ -27,12 +27,12 @@ namespace ZoeProg
         /// The ConfigureRegionAdapterMappings.
         /// </summary>
         /// <param name="regionAdapterMappings">The regionAdapterMappings <see cref="RegionAdapterMappings"/>.</param>
-        protected override void ConfigureRegionAdapterMappings(RegionAdapterMappings mappings)
+        protected override void ConfigureRegionAdapterMappings(RegionAdapterMappings regionAdapterMappings)
         {
             // WOrk around: https://github.com/dotnet/wpf/issues/738
             // Thread.CurrentThread.CurrentUICulture = new CultureInfo("en-US");
-            base.ConfigureRegionAdapterMappings(mappings);
-            mappings.RegisterMapping(typeof(HamburgerMenuItemCollection), this.Container.Resolve<HamburgerMenuItemCollectionRegionAdapter>());
+            base.ConfigureRegionAdapterMappings(regionAdapterMappings);
+            regionAdapterMappings.RegisterMapping(typeof(HamburgerMenuItemCollection), this.Container.Resolve<HamburgerMenuItemCollectionRegionAdapter>());
         }
 
         /// <summary>

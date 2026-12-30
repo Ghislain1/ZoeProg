@@ -94,9 +94,9 @@ namespace ZoeProg.ViewModels
         // 20 accent colors from Windows Phone 8
 
         /// <summary>
-        /// Defines the wpAccentColors.
+        /// Defines the windowsPhoneAccentColors.
         /// </summary>
-        private Color[] wpAccentColors = new Color[]
+        private Color[] windowsPhoneAccentColors = new Color[]
         {
             Color.FromRgb(0xa4, 0xc4, 0x00),   // lime
             Color.FromRgb(0x60, 0xa9, 0x17),   // green
@@ -132,7 +132,7 @@ namespace ZoeProg.ViewModels
         /// </summary>
         public Color[] AccentColors
         {
-            get { return this.selectedPalette == PaletteMetro ? this.metroAccentColors : this.wpAccentColors; }
+            get { return this.selectedPalette == PaletteMetro ? this.metroAccentColors : this.windowsPhoneAccentColors; }
         }
 
         /// <summary>

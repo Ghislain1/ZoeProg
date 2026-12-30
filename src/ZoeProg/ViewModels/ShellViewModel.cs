@@ -43,10 +43,7 @@ namespace ZoeProg.ViewModels
         public object ActivatedItem
         {
             get => this.activatedItem;
-            set
-            {
-                this.SetProperty(ref this.activatedItem, value);
-            }
+            set => this.SetProperty(ref this.activatedItem, value);
         }
 
         /// <summary>
@@ -55,10 +52,7 @@ namespace ZoeProg.ViewModels
         public bool IsPaneOpen
         {
             get => this.isPaneOpen;
-            set
-            {
-                this.SetProperty(ref this.isPaneOpen, value);
-            }
+            set => this.SetProperty(ref this.isPaneOpen, value);
         }
 
         /// <summary>

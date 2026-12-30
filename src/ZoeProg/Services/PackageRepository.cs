@@ -75,19 +75,19 @@ namespace ZoeProg.Services
             string pattern = @"Name=""(?<name>.+)"",Version=""(?<version>\d.+)""";
             var regex = new Regex(pattern, RegexOptions.IgnoreCase);
 
-            IEnumerable<object> psOutput = null;
+            IEnumerable<object> powerShellOutput = null;
             string cmd = Cmds.ListInstalledPackCmd;
             var result = new List<InstalledPackage>();
             try
             {
-                psOutput = await this.powerShellService.RunCommand(token, cmd);
+                powerShellOutput = await this.powerShellService.RunCommand(token, cmd);
             }
             catch (Exception)
             {
                 throw;
             }
 
-            foreach (var item in psOutput)
+            foreach (var item in powerShellOutput)
             {
                 token.ThrowIfCancellationRequested();
 

@@ -8,14 +8,14 @@
 
 namespace ZoeProg.Settings;
 
-using Prism.Ioc;
-using Prism.Modularity;
-using Prism.Navigation.Regions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Prism.Ioc;
+using Prism.Modularity;
+using Prism.Navigation.Regions;
 using ZoeProg.Core.Constants;
 using ZoeProg.Settings.Views;
 

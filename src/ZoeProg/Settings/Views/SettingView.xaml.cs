@@ -30,7 +30,7 @@ namespace ZoeProg.Settings.Views
     {
         public SettingView()
         {
-            InitializeComponent();
+            this.InitializeComponent();
         }
     }
 }

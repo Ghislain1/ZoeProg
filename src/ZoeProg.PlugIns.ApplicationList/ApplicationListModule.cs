@@ -7,6 +7,7 @@
 // </copyright>
 
 namespace ZoeProg.PlugIns.ApplicationList;
+
 using Prism.Ioc;
 using Prism.Modularity;
 using Prism.Navigation.Regions;
