@@ -1,4 +1,4 @@
-namespace ZoeProg.Tests.Services;
+namespace ZoeProg.PlugIns.Audit.Tests.Services;
 
 using System;
 using System.Collections.Generic;

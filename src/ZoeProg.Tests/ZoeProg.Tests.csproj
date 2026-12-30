@@ -17,11 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ZoeProg.Core\ZoeProg.Core.csproj" />
-    <ProjectReference Include="..\ZoeProg.Infrastructure\ZoeProg.Infrastructure.csproj" />
     <ProjectReference Include="..\ZoeProg\ZoeProg.csproj" />
-    <ProjectReference Include="..\ZoeProg.PlugIns.ApplicationList\ZoeProg.PlugIns.ApplicationList.csproj" />
-    <ProjectReference Include="..\ZoeProg.PlugIns.Audit\ZoeProg.PlugIns.Audit.csproj" />
-    <ProjectReference Include="..\ZoeProg.PlugIns.CleanUp\ZoeProg.PlugIns.CleanUp.csproj" />
   </ItemGroup>
 
 </Project>

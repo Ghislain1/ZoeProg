@@ -1,4 +1,4 @@
-namespace ZoeProg.Tests.Services;
+namespace ZoeProg.PlugIns.ApplicationList.Tests.Services;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using ZoeProg.PlugIns.ApplicationList.Services;
