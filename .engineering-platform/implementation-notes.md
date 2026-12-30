@@ -1,6 +1,6 @@
 # Engineering Platform Implementation Notes
 
-Goal: Scan results shall show per-item path, size (human-readable), last write time and file count per group and total reclaimable size. Results shall be rendered using UI virtualization ,(VirtualizingStackPanel, recycling) and support sort, search/filter and group toggles.
+Goal: System.UnauthorizedAccessException shoudl handle properly in CleanupService when  Access top Path Denied , and should make in UI as Denied with ICon
 
 ## Approved plan (Approval 1)
 1. Create isolated git worktree/branch for the run.
@@ -9,8 +9,8 @@ Goal: Scan results shall show per-item path, size (human-readable), last write t
 4. Run build/tests and produce diff for review before finalize.
 
 ## Analysis context
-- Projects: 9
-- C# files: 75
+- Projects: 16
+- C# files: 80
 - XAML files: 14
 - Views: 14
 - View models: 11
