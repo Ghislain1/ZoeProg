@@ -1,6 +1,6 @@
 # Engineering Platform Implementation Notes
 
-Goal: FR-CLEAN-02	M	Scanning shall be cancellable (CancellationToken passed end-to-end), run off the UI thread with Task.Run, report real progress (files scanned / bytes measured), and never block the UI.
+Goal: Scan results shall show per-item path, size (human-readable), last write time and file count per group and total reclaimable size. Results shall be rendered using UI virtualization ,(VirtualizingStackPanel, recycling) and support sort, search/filter and group toggles.
 
 ## Approved plan (Approval 1)
 1. Create isolated git worktree/branch for the run.
@@ -9,8 +9,8 @@ Goal: FR-CLEAN-02	M	Scanning shall be cancellable (CancellationToken passed end-
 4. Run build/tests and produce diff for review before finalize.
 
 ## Analysis context
-- Projects: 8
-- C# files: 69
+- Projects: 9
+- C# files: 75
 - XAML files: 14
 - Views: 14
 - View models: 11
