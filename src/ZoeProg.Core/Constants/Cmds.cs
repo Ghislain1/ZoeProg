@@ -18,21 +18,20 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core
+namespace ZoeProg.Core;
+
+/// <summary>
+/// How to find WMI information with PowerShell.
+/// </summary>
+public class Cmds
 {
     /// <summary>
-    /// How to find WMI information with PowerShell.
+    /// Defines the InstalledPackCmd.
     /// </summary>
-    public class Cmds
-    {
-        /// <summary>
-        /// Defines the InstalledPackCmd.
-        /// </summary>
-        public static string InstalledPackCmd = @"Get-ItemProperty HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*";
+    public static string InstalledPackCmd = @"Get-ItemProperty HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*";
 
-        /// <summary>
-        /// Defines the ListInstalledPackCmd.
-        /// </summary>
-        public static string ListInstalledPackCmd = "Get-WmiObject -Class Win32_Product";
-    }
+    /// <summary>
+    /// Defines the ListInstalledPackCmd.
+    /// </summary>
+    public static string ListInstalledPackCmd = "Get-WmiObject -Class Win32_Product";
 }

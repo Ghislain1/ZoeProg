@@ -18,39 +18,38 @@
  * ---license-end
  */
 
-namespace ZoeProg.PlugIns.CleanUp
-{
-    using Prism.Ioc;
-    using Prism.Modularity;
-    using Prism.Navigation.Regions;
+namespace ZoeProg.PlugIns.CleanUp;
 
-    using ZoeProg.Core.Constants;
-    using ZoeProg.PlugIns.CleanUp.Services;
-    using ZoeProg.PlugIns.CleanUp.Views;
+using Prism.Ioc;
+using Prism.Modularity;
+using Prism.Navigation.Regions;
+
+using ZoeProg.Core.Constants;
+using ZoeProg.PlugIns.CleanUp.Services;
+using ZoeProg.PlugIns.CleanUp.Views;
+
+/// <summary>
+/// Defines the <see cref="CleanUpModule"/>.
+/// </summary>
+public sealed class CleanUpModule : IModule
+{
+    /// <summary>
+    /// Notifies the module that it has been initialized.
+    /// </summary>
+    /// <param name="containerProvider">Container provider.</param>
+    public void OnInitialized(IContainerProvider containerProvider)
+    {
+        var regionManager = containerProvider.Resolve<IRegionManager>();
+        // regionManager.AddToRegion(RegionNames.HamburgerMenuItemCollectionRegion, containerProvider.Resolve<CleanupView>());
+        regionManager.RegisterViewWithRegion(RegionNames.HamburgerMenuItemCollectionRegion, typeof(CleanUpView));
+    }
 
     /// <summary>
-    /// Defines the <see cref="CleanUpModule"/>.
+    /// Used to register types with the container that will be used by your application.
     /// </summary>
-    public sealed class CleanUpModule : IModule
+    /// <param name="containerRegistry">container registry.</param>
+    public void RegisterTypes(IContainerRegistry containerRegistry)
     {
-        /// <summary>
-        /// Notifies the module that it has been initialized.
-        /// </summary>
-        /// <param name="containerProvider">Container provider.</param>
-        public void OnInitialized(IContainerProvider containerProvider)
-        {
-            var regionManager = containerProvider.Resolve<IRegionManager>();
-            // regionManager.AddToRegion(RegionNames.HamburgerMenuItemCollectionRegion, containerProvider.Resolve<CleanupView>());
-            regionManager.RegisterViewWithRegion(RegionNames.HamburgerMenuItemCollectionRegion, typeof(CleanUpView));
-        }
-
-        /// <summary>
-        /// Used to register types with the container that will be used by your application.
-        /// </summary>
-        /// <param name="containerRegistry">container registry.</param>
-        public void RegisterTypes(IContainerRegistry containerRegistry)
-        {
-            containerRegistry.RegisterSingleton<ICleanupService, CleanupService>();
-        }
+        containerRegistry.RegisterSingleton<ICleanupService, CleanupService>();
     }
 }

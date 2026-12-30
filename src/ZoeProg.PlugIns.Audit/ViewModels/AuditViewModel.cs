@@ -1,83 +1,82 @@
-﻿namespace ZoeProg.PlugIns.Audit.ViewModels
+﻿namespace ZoeProg.PlugIns.Audit.ViewModels;
+
+using System;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
+using System.Windows.Input;
+using Prism.Mvvm;
+using ZoeProg.Core;
+using ZoeProg.PlugIns.Audit.Models;
+using ZoeProg.PlugIns.Audit.Services;
+
+public class AuditViewModel : BindableBase, IPlugin
 {
-    using System;
-    using System.Collections.ObjectModel;
-    using System.Threading.Tasks;
-    using System.Windows.Input;
-    using Prism.Mvvm;
-    using ZoeProg.Core;
-    using ZoeProg.PlugIns.Audit.Models;
-    using ZoeProg.PlugIns.Audit.Services;
+    private readonly IProcessProvider processProvider;
+    private string glyph = "\uE932";
 
-    public class AuditViewModel : BindableBase, IPlugin
+    private int processCount;
+
+    private ObservableCollection<ProcessItem> processes;
+
+    public AuditViewModel(IProcessProvider processProvider)
     {
-        private readonly IProcessProvider processProvider;
-        private string glyph = "\uE932";
+        this.CommandParameter = this.GetType();
+        this.processProvider = processProvider ?? throw new ArgumentNullException(nameof(processProvider));
 
-        private int processCount;
+        this.LoadProcesses().GetAwaiter();
+    }
 
-        private ObservableCollection<ProcessItem> processes;
+    public string Code { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
-        public AuditViewModel(IProcessProvider processProvider)
+    public ICommand Command { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+    public Type CommandParameter { get; set; }
+
+    public string Description { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+    public string Glyph
+    {
+        get
         {
-            this.CommandParameter = this.GetType();
-            this.processProvider = processProvider ?? throw new ArgumentNullException(nameof(processProvider));
-
-            this.LoadProcesses().GetAwaiter();
+            return glyph;
         }
+        set { SetProperty(ref glyph, value); }
+    }
 
-        public string Code { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public string Header => "Audit";
 
-        public ICommand Command { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public string Id { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
-        public Type CommandParameter { get; set; }
+    public bool IsSelected { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
-        public string Description { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public string Kind { get; set; } = "Camera";
 
-        public string Glyph
-        {
-            get
-            {
-                return glyph;
-            }
-            set { SetProperty(ref glyph, value); }
-        }
+    // Glyph="&#xE932;" Label="Invoice" Tag="OpenInvoiceMaker" @" &#xE932;";
+    public string Label { get; set; } = "Audit";
 
-        public string Header => "Audit";
+    public string NavigatePath { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
-        public string Id { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public int ProcessCount
+    {
+        get { return processCount; }
+        set { SetProperty(ref processCount, value); }
+    }
 
-        public bool IsSelected { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    public ObservableCollection<ProcessItem> Processes
+    {
+        get { return processes; }
+        set { SetProperty(ref processes, value); }
+    }
 
-        public string Kind { get; set; } = "Camera";
+    public string Tag { get; set; } = "OpenAuditMaker";
 
-        // Glyph="&#xE932;" Label="Invoice" Tag="OpenInvoiceMaker" @" &#xE932;";
-        public string Label { get; set; } = "Audit";
+    public string Title { get; set; } = "Process";
 
-        public string NavigatePath { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+    private async Task LoadProcesses()
+    {
+        var xa = await this.processProvider.GetProcessListAsync();
 
-        public int ProcessCount
-        {
-            get { return processCount; }
-            set { SetProperty(ref processCount, value); }
-        }
-
-        public ObservableCollection<ProcessItem> Processes
-        {
-            get { return processes; }
-            set { SetProperty(ref processes, value); }
-        }
-
-        public string Tag { get; set; } = "OpenAuditMaker";
-
-        public string Title { get; set; } = "Process";
-
-        private async Task LoadProcesses()
-        {
-            var xa = await this.processProvider.GetProcessListAsync();
-
-            this.Processes = new ObservableCollection<ProcessItem>(xa);
-            this.ProcessCount = this.Processes.Count;
-        }
+        this.Processes = new ObservableCollection<ProcessItem>(xa);
+        this.ProcessCount = this.Processes.Count;
     }
 }

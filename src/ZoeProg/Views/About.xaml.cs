@@ -22,21 +22,20 @@
  * ---license-end
  */
 
-namespace ZoeProg.Views
-{
-    using System.Windows.Controls;
+namespace ZoeProg.Views;
 
+using System.Windows.Controls;
+
+/// <summary>
+/// Interaction logic for About.xaml.
+/// </summary>
+public partial class About : UserControl
+{
     /// <summary>
-    /// Interaction logic for About.xaml.
+    /// Initializes a new instance of the <see cref="About"/> class.
     /// </summary>
-    public partial class About : UserControl
+    public About()
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="About"/> class.
-        /// </summary>
-        public About()
-        {
-            this.InitializeComponent();
-        }
+        this.InitializeComponent();
     }
 }

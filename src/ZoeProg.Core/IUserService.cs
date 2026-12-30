@@ -18,12 +18,11 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core
+namespace ZoeProg.Core;
+
+/// <summary>
+/// Defines the <see cref="IUserService"/>.
+/// </summary>
+public interface IUserService
 {
-    /// <summary>
-    /// Defines the <see cref="IUserService"/>.
-    /// </summary>
-    public interface IUserService
-    {
-    }
 }

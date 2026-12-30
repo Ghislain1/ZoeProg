@@ -18,44 +18,43 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core
+namespace ZoeProg.Core;
+
+using System;
+using System.Threading.Tasks;
+
+/// <summary>
+/// Defines the <see cref="ICommandManager"/>.
+/// </summary>
+public interface ICommandManager
 {
-    using System;
-    using System.Threading.Tasks;
+    /// <summary>
+    /// Defines the CommandExecuted.
+    /// </summary>
+    event EventHandler CommandExecuted;
 
     /// <summary>
-    /// Defines the <see cref="ICommandManager"/>.
+    /// The CanRedo.
     /// </summary>
-    public interface ICommandManager
-    {
-        /// <summary>
-        /// Defines the CommandExecuted.
-        /// </summary>
-        event EventHandler CommandExecuted;
+    /// <returns>The <see cref="bool"/>.</returns>
+    bool CanRedo();
 
-        /// <summary>
-        /// The CanRedo.
-        /// </summary>
-        /// <returns>The <see cref="bool"/>.</returns>
-        bool CanRedo();
+    /// <summary>
+    /// The CanUndo.
+    /// </summary>
+    /// <returns>The <see cref="bool"/>.</returns>
+    bool CanUndo();
 
-        /// <summary>
-        /// The CanUndo.
-        /// </summary>
-        /// <returns>The <see cref="bool"/>.</returns>
-        bool CanUndo();
+    // Task ExecuteAsync(IUndoableCommand command);
+    /// <summary>
+    /// The RedoAsync.
+    /// </summary>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task RedoAsync();
 
-        // Task ExecuteAsync(IUndoableCommand command);
-        /// <summary>
-        /// The RedoAsync.
-        /// </summary>
-        /// <returns>The <see cref="Task"/>.</returns>
-        Task RedoAsync();
-
-        /// <summary>
-        /// The UndoAsync.
-        /// </summary>
-        /// <returns>The <see cref="Task"/>.</returns>
-        Task UndoAsync();
-    }
+    /// <summary>
+    /// The UndoAsync.
+    /// </summary>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task UndoAsync();
 }

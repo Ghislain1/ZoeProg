@@ -21,27 +21,26 @@
  * ---license-end
  */
 
-namespace ZoeProg.Views
+namespace ZoeProg.Views;
+
+using MahApps.Metro.Controls;
+
+/// <summary>
+/// Interaction logic for MainWindow.xaml.
+/// </summary>
+public partial class Shell : MetroWindow
 {
-    using MahApps.Metro.Controls;
-
     /// <summary>
-    /// Interaction logic for MainWindow.xaml.
+    /// Initializes a new instance of the <see cref="Shell"/> class.
     /// </summary>
-    public partial class Shell : MetroWindow
+    public Shell()
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Shell"/> class.
-        /// </summary>
-        public Shell()
-        {
-            this.InitializeComponent();
-        }
+        this.InitializeComponent();
+    }
 
-        private void HamburgerMenuControl_ItemClick(object sender, ItemClickEventArgs args)
-        {
-            // TODO; Don t remove this until otherwise hambuger menu show nothing
-            this.HamburgerMenuControl.Content = args.ClickedItem;
-        }
+    private void HamburgerMenuControl_ItemClick(object sender, ItemClickEventArgs args)
+    {
+        // TODO; Don t remove this until otherwise hambuger menu show nothing
+        this.HamburgerMenuControl.Content = args.ClickedItem;
     }
 }

@@ -22,80 +22,79 @@
  * ---license-end
  */
 
-namespace ZoeProg.Extensions
+namespace ZoeProg.Extensions;
+
+using System;
+using System.Windows.Controls;
+using MahApps.Metro.Controls;
+using Prism.Navigation.Regions;
+using ZoeProg.Core;
+
+/// <summary>
+/// Defines the <see cref="HamburgerMenuRegionAdapter"/>.
+/// </summary>
+[Obsolete("Use HamburgerMenuItemCollection instead : Ghislain why? because HM store his items into HamburgerMenuItemCollection")]
+public class HamburgerMenuRegionAdapter : RegionAdapterBase<HamburgerMenu>
 {
-    using System;
-    using System.Windows.Controls;
-    using MahApps.Metro.Controls;
-    using Prism.Navigation.Regions;
-    using ZoeProg.Core;
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HamburgerMenuRegionAdapter"/> class.
+    /// </summary>
+    /// <param name="regionBehaviorFactory">The regionBehaviorFactory <see cref="IRegionBehaviorFactory"/>.</param>
+    public HamburgerMenuRegionAdapter(IRegionBehaviorFactory regionBehaviorFactory)
+        : base(regionBehaviorFactory)
+    {
+    }
 
     /// <summary>
-    /// Defines the <see cref="HamburgerMenuRegionAdapter"/>.
+    /// The Adapt.
     /// </summary>
-    [Obsolete("Use HamburgerMenuItemCollection instead : Ghislain why? because HM store his items into HamburgerMenuItemCollection")]
-    public class HamburgerMenuRegionAdapter : RegionAdapterBase<HamburgerMenu>
+    /// <param name="region">The region <see cref="IRegion"/>.</param>
+    /// <param name="regionTarget">The regionTarget <see cref="HamburgerMenu"/>.</param>
+    protected override void Adapt(IRegion region, HamburgerMenu regionTarget)
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="HamburgerMenuRegionAdapter"/> class.
-        /// </summary>
-        /// <param name="regionBehaviorFactory">The regionBehaviorFactory <see cref="IRegionBehaviorFactory"/>.</param>
-        public HamburgerMenuRegionAdapter(IRegionBehaviorFactory regionBehaviorFactory)
-            : base(regionBehaviorFactory)
+        region.ActiveViews.CollectionChanged += (s, e) =>
         {
-        }
-
-        /// <summary>
-        /// The Adapt.
-        /// </summary>
-        /// <param name="region">The region <see cref="IRegion"/>.</param>
-        /// <param name="regionTarget">The regionTarget <see cref="HamburgerMenu"/>.</param>
-        protected override void Adapt(IRegion region, HamburgerMenu regionTarget)
-        {
-            region.ActiveViews.CollectionChanged += (s, e) =>
+            switch (e.Action)
             {
-                switch (e.Action)
-                {
-                    case System.Collections.Specialized.NotifyCollectionChangedAction.Add:
-                        foreach (var t in e.NewItems)
+                case System.Collections.Specialized.NotifyCollectionChangedAction.Add:
+                    foreach (var t in e.NewItems)
+                    {
+                        var tb = new HamburgerMenuItem();
+                        var iv = ((UserControl)e.NewItems[0]).DataContext as IPlugin;
+                        tb.Label = iv.Header;
+                        // tb.DataContext = iv; tb.Content = ((UserControl)e.NewItems[0]);
+                        regionTarget.Items.Insert(regionTarget.Items.Count, tb);
+                        regionTarget.SelectedIndex = regionTarget.Items.Count - 1;
+
+                        // Examples
+                        regionTarget.OptionsItems.Add(tb);
+                    }
+
+                    break;
+
+                case System.Collections.Specialized.NotifyCollectionChangedAction.Remove:
+                    foreach (var t in e.OldItems)
+                    {
+                        for (var i = 0; i < regionTarget.Items.Count; i++)
                         {
-                            var tb = new HamburgerMenuItem();
-                            var iv = ((UserControl)e.NewItems[0]).DataContext as IPlugin;
-                            tb.Label = iv.Header;
-                            // tb.DataContext = iv; tb.Content = ((UserControl)e.NewItems[0]);
-                            regionTarget.Items.Insert(regionTarget.Items.Count, tb);
-                            regionTarget.SelectedIndex = regionTarget.Items.Count - 1;
-
-                            // Examples
-                            regionTarget.OptionsItems.Add(tb);
-                        }
-
-                        break;
-
-                    case System.Collections.Specialized.NotifyCollectionChangedAction.Remove:
-                        foreach (var t in e.OldItems)
-                        {
-                            for (var i = 0; i < regionTarget.Items.Count; i++)
+                            var tab = (HamburgerMenuItem)regionTarget.Items[i];
+                            if (tab.Label == e.OldItems[0])
                             {
-                                var tab = (HamburgerMenuItem)regionTarget.Items[i];
-                                if (tab.Label == e.OldItems[0])
-                                {
-                                    regionTarget.Items.Remove(tab);
-                                }
+                                regionTarget.Items.Remove(tab);
                             }
-
-                            regionTarget.SelectedIndex = regionTarget.Items.Count - 1;
                         }
 
-                        break;
-                }
-            };
-        }
+                        regionTarget.SelectedIndex = regionTarget.Items.Count - 1;
+                    }
 
-        /// <summary>
-        /// The CreateRegion.
-        /// </summary>
-        /// <returns>The <see cref="IRegion"/>.</returns>
-        protected override IRegion CreateRegion() => new AllActiveRegion();
+                    break;
+            }
+        };
     }
+
+    /// <summary>
+    /// The CreateRegion.
+    /// </summary>
+    /// <returns>The <see cref="IRegion"/>.</returns>
+    protected override IRegion CreateRegion() => new AllActiveRegion();
 }

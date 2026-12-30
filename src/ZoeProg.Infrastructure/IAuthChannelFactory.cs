@@ -18,21 +18,20 @@
  * ---license-end
  */
 
-namespace ZoeProg.Infrastructure
+namespace ZoeProg.Infrastructure;
+
+/// <summary>
+/// Defines the <see cref="IAuthChannelFactory"/>.
+/// </summary>
+public interface IAuthChannelFactory
 {
     /// <summary>
-    /// Defines the <see cref="IAuthChannelFactory"/>.
+    /// Gets or sets the Password.
     /// </summary>
-    public interface IAuthChannelFactory
-    {
-        /// <summary>
-        /// Gets or sets the Password.
-        /// </summary>
-        string Password { get; set; }
+    string Password { get; set; }
 
-        /// <summary>
-        /// Gets or sets the Username.
-        /// </summary>
-        string Username { get; set; }
-    }
+    /// <summary>
+    /// Gets or sets the Username.
+    /// </summary>
+    string Username { get; set; }
 }

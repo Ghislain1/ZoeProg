@@ -18,48 +18,47 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core
+namespace ZoeProg.Core;
+
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using ZoeProg.Core.Data;
+
+/// <summary>
+/// Defines the <see cref="IPackageService"/>.
+/// </summary>
+public interface IPackageService
 {
-    using System;
-    using System.Threading;
-    using System.Threading.Tasks;
-    using ZoeProg.Core.Data;
+    /// <summary>
+    /// The Install.
+    /// </summary>
+    /// <param name="package">The package <see cref="PackageVersion"/>.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task Install(PackageVersion package);
 
     /// <summary>
-    /// Defines the <see cref="IPackageService"/>.
+    /// The Install.
     /// </summary>
-    public interface IPackageService
-    {
-        /// <summary>
-        /// The Install.
-        /// </summary>
-        /// <param name="package">The package <see cref="PackageVersion"/>.</param>
-        /// <returns>The <see cref="Task"/>.</returns>
-        Task Install(PackageVersion package);
+    /// <param name="package">The package <see cref="Package"/>.</param>
+    /// <param name="onDataReceived">The onDataReceived <see cref="Action{string}"/>.</param>
+    /// <param name="cancelToken">The cancelToken <see cref="CancellationToken"/>.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task Install(Package package, Action<string> onDataReceived, CancellationToken cancelToken);
 
-        /// <summary>
-        /// The Install.
-        /// </summary>
-        /// <param name="package">The package <see cref="Package"/>.</param>
-        /// <param name="onDataReceived">The onDataReceived <see cref="Action{string}"/>.</param>
-        /// <param name="cancelToken">The cancelToken <see cref="CancellationToken"/>.</param>
-        /// <returns>The <see cref="Task"/>.</returns>
-        Task Install(Package package, Action<string> onDataReceived, CancellationToken cancelToken);
+    /// <summary>
+    /// The Uninstall.
+    /// </summary>
+    /// <param name="package">The package <see cref="PackageVersion"/>.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task Uninstall(PackageVersion package);
 
-        /// <summary>
-        /// The Uninstall.
-        /// </summary>
-        /// <param name="package">The package <see cref="PackageVersion"/>.</param>
-        /// <returns>The <see cref="Task"/>.</returns>
-        Task Uninstall(PackageVersion package);
-
-        /// <summary>
-        /// The UnInstall.
-        /// </summary>
-        /// <param name="package">The package <see cref="Package"/>.</param>
-        /// <param name="onDataReceived">The onDataReceived <see cref="Action{string}"/>.</param>
-        /// <param name="cancelToken">The cancelToken <see cref="CancellationToken"/>.</param>
-        /// <returns>The <see cref="Task"/>.</returns>
-        Task UnInstall(Package package, Action<string> onDataReceived, CancellationToken cancelToken);
-    }
+    /// <summary>
+    /// The UnInstall.
+    /// </summary>
+    /// <param name="package">The package <see cref="Package"/>.</param>
+    /// <param name="onDataReceived">The onDataReceived <see cref="Action{string}"/>.</param>
+    /// <param name="cancelToken">The cancelToken <see cref="CancellationToken"/>.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task UnInstall(Package package, Action<string> onDataReceived, CancellationToken cancelToken);
 }

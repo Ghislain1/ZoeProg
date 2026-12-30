@@ -18,31 +18,30 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core.Data
+namespace ZoeProg.Core.Data;
+
+using System.ComponentModel;
+
+/// <summary>
+/// Defines the PackageFilter.
+/// </summary>
+public enum PackageFilter
 {
-    using System.ComponentModel;
+    /// <summary>
+    /// Defines the StableOnly.
+    /// </summary>
+    [Description("Stable Only")]
+    StableOnly,
 
     /// <summary>
-    /// Defines the PackageFilter.
+    /// Defines the IncludePrerelease.
     /// </summary>
-    public enum PackageFilter
-    {
-        /// <summary>
-        /// Defines the StableOnly.
-        /// </summary>
-        [Description("Stable Only")]
-        StableOnly,
+    [Description("Include Prerelease")]
+    IncludePrerelease,
 
-        /// <summary>
-        /// Defines the IncludePrerelease.
-        /// </summary>
-        [Description("Include Prerelease")]
-        IncludePrerelease,
-
-        /// <summary>
-        /// Defines the InstalledOnly.
-        /// </summary>
-        [Description("Installed Only")]
-        InstalledOnly
-    }
+    /// <summary>
+    /// Defines the InstalledOnly.
+    /// </summary>
+    [Description("Installed Only")]
+    InstalledOnly
 }

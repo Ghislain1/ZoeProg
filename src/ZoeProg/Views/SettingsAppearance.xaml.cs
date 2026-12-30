@@ -2,23 +2,22 @@
 // Copyright (c) PlaceholderCompany. All rights reserved.
 // </copyright>
 
-namespace ZoeProg.Views
-{
-    using System.Windows.Controls;
-    using ZoeProg.ViewModels;
+namespace ZoeProg.Views;
 
+using System.Windows.Controls;
+using ZoeProg.ViewModels;
+
+/// <summary>
+/// Interaction logic for SettingsAppearance.xaml.
+/// </summary>
+public partial class SettingsAppearance : UserControl
+{
     /// <summary>
-    /// Interaction logic for SettingsAppearance.xaml.
+    /// Initializes a new instance of the <see cref="SettingsAppearance"/> class.
     /// </summary>
-    public partial class SettingsAppearance : UserControl
+    public SettingsAppearance()
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="SettingsAppearance"/> class.
-        /// </summary>
-        public SettingsAppearance()
-        {
-            this.InitializeComponent();
-            this.DataContext = new SettingsAppearanceViewModel();
-        }
+        this.InitializeComponent();
+        this.DataContext = new SettingsAppearanceViewModel();
     }
 }

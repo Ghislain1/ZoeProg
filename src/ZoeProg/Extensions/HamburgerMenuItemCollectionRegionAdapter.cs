@@ -5,87 +5,86 @@
 // </copyright>
 // ---------------------------------------------------------------------------------------------------------------
 
-namespace ZoeProg.Extensions
+namespace ZoeProg.Extensions;
+
+using System.Windows.Controls;
+using MahApps.Metro.Controls;
+using Prism.Navigation.Regions;
+using ZoeProg.Core;
+
+/// <summary>
+/// Defines the <see cref="HamburgerMenuItemCollectionRegionAdapter"/>.
+/// </summary>
+public class HamburgerMenuItemCollectionRegionAdapter : RegionAdapterBase<HamburgerMenuItemCollection>
 {
-    using System.Windows.Controls;
-    using MahApps.Metro.Controls;
-    using Prism.Navigation.Regions;
-    using ZoeProg.Core;
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HamburgerMenuItemCollectionRegionAdapter"/> class.
+    /// </summary>
+    /// <param name="regionBehaviorFactory">The regionBehaviorFactory <see cref="IRegionBehaviorFactory"/>.</param>
+    public HamburgerMenuItemCollectionRegionAdapter(IRegionBehaviorFactory regionBehaviorFactory)
+        : base(regionBehaviorFactory)
+    {
+    }
 
     /// <summary>
-    /// Defines the <see cref="HamburgerMenuItemCollectionRegionAdapter"/>.
+    /// The Adapt.
     /// </summary>
-    public class HamburgerMenuItemCollectionRegionAdapter : RegionAdapterBase<HamburgerMenuItemCollection>
+    /// <param name="region">The region <see cref="IRegion"/>.</param>
+    /// <param name="regionTarget">The regionTarget <see cref="HamburgerMenuItemCollection"/>.</param>
+    protected override void Adapt(IRegion region, HamburgerMenuItemCollection regionTarget)
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="HamburgerMenuItemCollectionRegionAdapter"/> class.
-        /// </summary>
-        /// <param name="regionBehaviorFactory">The regionBehaviorFactory <see cref="IRegionBehaviorFactory"/>.</param>
-        public HamburgerMenuItemCollectionRegionAdapter(IRegionBehaviorFactory regionBehaviorFactory)
-            : base(regionBehaviorFactory)
+        region.Views.CollectionChanged += (s, e) =>
         {
-        }
-
-        /// <summary>
-        /// The Adapt.
-        /// </summary>
-        /// <param name="region">The region <see cref="IRegion"/>.</param>
-        /// <param name="regionTarget">The regionTarget <see cref="HamburgerMenuItemCollection"/>.</param>
-        protected override void Adapt(IRegion region, HamburgerMenuItemCollection regionTarget)
-        {
-            region.Views.CollectionChanged += (s, e) =>
+            switch (e.Action)
             {
-                switch (e.Action)
-                {
-                    case System.Collections.Specialized.NotifyCollectionChangedAction.Add:
-                        foreach (var element in e.NewItems)
+                case System.Collections.Specialized.NotifyCollectionChangedAction.Add:
+                    foreach (var element in e.NewItems)
+                    {
+                        var plugin = ((UserControl)element).DataContext as IPlugin;
+                        var hamburgerMenuGlyphItem = new HamburgerMenuGlyphItem();
+                        if (plugin != null)
                         {
-                            var plugin = ((UserControl)element).DataContext as IPlugin;
-                            var hamburgerMenuGlyphItem = new HamburgerMenuGlyphItem();
-                            if (plugin != null)
-                            {
-                                hamburgerMenuGlyphItem.Glyph = plugin.Kind;
-                                hamburgerMenuGlyphItem.Label = plugin.Header;
-                                hamburgerMenuGlyphItem.CommandParameter = plugin.CommandParameter;
-                                hamburgerMenuGlyphItem.Tag = (UserControl)element;
-                                hamburgerMenuGlyphItem.CommandParameter = element.GetType();
-                                hamburgerMenuGlyphItem.IsVisible = true;
-                            }
-                            else
-                            {
-                                hamburgerMenuGlyphItem.Label = "Missing ";
-                            }
-
-                            regionTarget.Add(hamburgerMenuGlyphItem);
+                            hamburgerMenuGlyphItem.Glyph = plugin.Kind;
+                            hamburgerMenuGlyphItem.Label = plugin.Header;
+                            hamburgerMenuGlyphItem.CommandParameter = plugin.CommandParameter;
+                            hamburgerMenuGlyphItem.Tag = (UserControl)element;
+                            hamburgerMenuGlyphItem.CommandParameter = element.GetType();
+                            hamburgerMenuGlyphItem.IsVisible = true;
+                        }
+                        else
+                        {
+                            hamburgerMenuGlyphItem.Label = "Missing ";
                         }
 
-                        break;
+                        regionTarget.Add(hamburgerMenuGlyphItem);
+                    }
 
-                    case System.Collections.Specialized.NotifyCollectionChangedAction.Remove:
-                        foreach (var t in e.OldItems)
+                    break;
+
+                case System.Collections.Specialized.NotifyCollectionChangedAction.Remove:
+                    foreach (var t in e.OldItems)
+                    {
+                        for (var i = 0; i < regionTarget.Count; i++)
                         {
-                            for (var i = 0; i < regionTarget.Count; i++)
+                            var tab = regionTarget[i];
+                            if (tab.Tag == e.OldItems[0])
                             {
-                                var tab = regionTarget[i];
-                                if (tab.Tag == e.OldItems[0])
-                                {
-                                    regionTarget.Remove(tab);
-                                }
+                                regionTarget.Remove(tab);
                             }
                         }
+                    }
 
-                        break;
-                }
-            };
-        }
+                    break;
+            }
+        };
+    }
 
-        /// <summary>
-        /// The CreateRegion.
-        /// </summary>
-        /// <returns>The <see cref="IRegion"/>.</returns>
-        protected override IRegion CreateRegion()
-        {
-            return new AllActiveRegion();
-        }
+    /// <summary>
+    /// The CreateRegion.
+    /// </summary>
+    /// <returns>The <see cref="IRegion"/>.</returns>
+    protected override IRegion CreateRegion()
+    {
+        return new AllActiveRegion();
     }
 }

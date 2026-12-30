@@ -1,13 +1,12 @@
-﻿namespace ZoeProg.Infrastructure
+﻿namespace ZoeProg.Infrastructure;
+
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+
+public interface IPowershellService
 {
-    using System;
-    using System.Threading;
-    using System.Threading.Tasks;
+    Task RunCommand(CancellationToken none, string cmd);
 
-    public interface IPowershellService
-    {
-        Task RunCommand(CancellationToken none, string cmd);
-
-        Task RunCommand(string namee, Action<string> cmd);
-    }
+    Task RunCommand(string namee, Action<string> cmd);
 }

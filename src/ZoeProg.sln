@@ -19,6 +19,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ZoeProg.Core", "ZoeProg.Cor
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ZoeProg.Infrastructure", "ZoeProg.Infrastructure\ZoeProg.Infrastructure.csproj", "{6FA63C49-CF28-4A80-A8ED-E1DC682F93A3}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ZoeProg.Tests", "ZoeProg.Tests\ZoeProg.Tests.csproj", "{B6A6F0E2-4C20-4D2B-9A7C-8D3F5E1A2B3C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -91,6 +93,14 @@ Global
 		{6FA63C49-CF28-4A80-A8ED-E1DC682F93A3}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6FA63C49-CF28-4A80-A8ED-E1DC682F93A3}.Release|x86.ActiveCfg = Release|Any CPU
 		{6FA63C49-CF28-4A80-A8ED-E1DC682F93A3}.Release|x86.Build.0 = Release|Any CPU
+		{B6A6F0E2-4C20-4D2B-9A7C-8D3F5E1A2B3C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6A6F0E2-4C20-4D2B-9A7C-8D3F5E1A2B3C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6A6F0E2-4C20-4D2B-9A7C-8D3F5E1A2B3C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B6A6F0E2-4C20-4D2B-9A7C-8D3F5E1A2B3C}.Debug|x86.Build.0 = Debug|Any CPU
+		{B6A6F0E2-4C20-4D2B-9A7C-8D3F5E1A2B3C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6A6F0E2-4C20-4D2B-9A7C-8D3F5E1A2B3C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6A6F0E2-4C20-4D2B-9A7C-8D3F5E1A2B3C}.Release|x86.ActiveCfg = Release|Any CPU
+		{B6A6F0E2-4C20-4D2B-9A7C-8D3F5E1A2B3C}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

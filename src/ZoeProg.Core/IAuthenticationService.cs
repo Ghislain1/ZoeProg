@@ -18,34 +18,33 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core
+namespace ZoeProg.Core;
+
+using System.Threading.Tasks;
+
+/// <summary>
+/// Defines the <see cref="IAuthenticationService"/>.
+/// </summary>
+public interface IAuthenticationService
 {
-    using System.Threading.Tasks;
+    /// <summary>
+    /// The IsLoggedInAsync.
+    /// </summary>
+    /// <param name="username">The username <see cref="string"/>.</param>
+    /// <returns>The <see cref="Task{bool}"/>.</returns>
+    Task<bool> IsLoggedInAsync(string username);
 
     /// <summary>
-    /// Defines the <see cref="IAuthenticationService"/>.
+    /// The LoginAsync.
     /// </summary>
-    public interface IAuthenticationService
-    {
-        /// <summary>
-        /// The IsLoggedInAsync.
-        /// </summary>
-        /// <param name="username">The username <see cref="string"/>.</param>
-        /// <returns>The <see cref="Task{bool}"/>.</returns>
-        Task<bool> IsLoggedInAsync(string username);
+    /// <param name="username">The username <see cref="string"/>.</param>
+    /// <param name="password">The password <see cref="string"/>.</param>
+    /// <returns>The <see cref="Task{string}"/>.</returns>
+    Task<string> LoginAsync(string username, string password);
 
-        /// <summary>
-        /// The LoginAsync.
-        /// </summary>
-        /// <param name="username">The username <see cref="string"/>.</param>
-        /// <param name="password">The password <see cref="string"/>.</param>
-        /// <returns>The <see cref="Task{string}"/>.</returns>
-        Task<string> LoginAsync(string username, string password);
-
-        /// <summary>
-        /// The LogoutAsync.
-        /// </summary>
-        /// <returns>The <see cref="Task"/>.</returns>
-        Task LogoutAsync();
-    }
+    /// <summary>
+    /// The LogoutAsync.
+    /// </summary>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task LogoutAsync();
 }

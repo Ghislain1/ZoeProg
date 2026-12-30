@@ -22,76 +22,75 @@
  * ---license-end
  */
 
-namespace ZoeProg.Extensions
+namespace ZoeProg.Extensions;
+
+using System.Windows.Controls;
+using Prism.Navigation.Regions;
+using ZoeProg.Core;
+
+/// <summary>
+/// Defines the <see cref="ListViewRegionAdapter"/>.
+/// </summary>
+public sealed class ListViewRegionAdapter : RegionAdapterBase<ListView>
 {
-    using System.Windows.Controls;
-    using Prism.Navigation.Regions;
-    using ZoeProg.Core;
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ListViewRegionAdapter"/> class.
+    /// </summary>
+    /// <param name="regionBehaviorFactory">The regionBehaviorFactory <see cref="IRegionBehaviorFactory"/>.</param>
+    public ListViewRegionAdapter(IRegionBehaviorFactory regionBehaviorFactory) : base(regionBehaviorFactory)
+    {
+    }
 
     /// <summary>
-    /// Defines the <see cref="ListViewRegionAdapter"/>.
+    /// The Adapt.
     /// </summary>
-    public sealed class ListViewRegionAdapter : RegionAdapterBase<ListView>
+    /// <param name="region">The region <see cref="IRegion"/>.</param>
+    /// <param name="regionTarget">The regionTarget <see cref="ListView"/>.</param>
+    protected override void Adapt(IRegion region, ListView regionTarget)
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ListViewRegionAdapter"/> class.
-        /// </summary>
-        /// <param name="regionBehaviorFactory">The regionBehaviorFactory <see cref="IRegionBehaviorFactory"/>.</param>
-        public ListViewRegionAdapter(IRegionBehaviorFactory regionBehaviorFactory) : base(regionBehaviorFactory)
+        region.ActiveViews.CollectionChanged += (s, e) =>
         {
-        }
-
-        /// <summary>
-        /// The Adapt.
-        /// </summary>
-        /// <param name="region">The region <see cref="IRegion"/>.</param>
-        /// <param name="regionTarget">The regionTarget <see cref="ListView"/>.</param>
-        protected override void Adapt(IRegion region, ListView regionTarget)
-        {
-            region.ActiveViews.CollectionChanged += (s, e) =>
+            switch (e.Action)
             {
-                switch (e.Action)
-                {
-                    case System.Collections.Specialized.NotifyCollectionChangedAction.Add:
-                        foreach (var t in e.NewItems)
-                        {
-                            var tb = new ListViewItem();
-                            var iv = ((UserControl)e.NewItems[0]).DataContext as IPlugin;
-                            tb.DataContext = iv;
-                            tb.Content = e.NewItems[0];
-                            regionTarget.Items.Insert(regionTarget.Items.Count, tb);
-                            regionTarget.SelectedIndex = regionTarget.Items.Count - 1;
-                        }
+                case System.Collections.Specialized.NotifyCollectionChangedAction.Add:
+                    foreach (var t in e.NewItems)
+                    {
+                        var tb = new ListViewItem();
+                        var iv = ((UserControl)e.NewItems[0]).DataContext as IPlugin;
+                        tb.DataContext = iv;
+                        tb.Content = e.NewItems[0];
+                        regionTarget.Items.Insert(regionTarget.Items.Count, tb);
+                        regionTarget.SelectedIndex = regionTarget.Items.Count - 1;
+                    }
 
-                        break;
+                    break;
 
-                    case System.Collections.Specialized.NotifyCollectionChangedAction.Remove:
-                        foreach (var t in e.OldItems)
+                case System.Collections.Specialized.NotifyCollectionChangedAction.Remove:
+                    foreach (var t in e.OldItems)
+                    {
+                        for (var i = 0; i < regionTarget.Items.Count; i++)
                         {
-                            for (var i = 0; i < regionTarget.Items.Count; i++)
+                            var tab = (ListViewItem)regionTarget.Items[i];
+                            if (tab.Content == e.OldItems[0])
                             {
-                                var tab = (ListViewItem)regionTarget.Items[i];
-                                if (tab.Content == e.OldItems[0])
-                                {
-                                    regionTarget.Items.Remove(tab);
-                                }
+                                regionTarget.Items.Remove(tab);
                             }
-
-                            regionTarget.SelectedIndex = regionTarget.Items.Count - 1;
                         }
 
-                        break;
-                }
-            };
-        }
+                        regionTarget.SelectedIndex = regionTarget.Items.Count - 1;
+                    }
 
-        /// <summary>
-        /// The CreateRegion.
-        /// </summary>
-        /// <returns>The <see cref="IRegion"/>.</returns>
-        protected override IRegion CreateRegion()
-        {
-            return new AllActiveRegion();
-        }
+                    break;
+            }
+        };
+    }
+
+    /// <summary>
+    /// The CreateRegion.
+    /// </summary>
+    /// <returns>The <see cref="IRegion"/>.</returns>
+    protected override IRegion CreateRegion()
+    {
+        return new AllActiveRegion();
     }
 }

@@ -22,12 +22,11 @@
  * ---license-end
  */
 
-namespace ZoeProg.ViewModels
+namespace ZoeProg.ViewModels;
+
+/// <summary>
+/// Defines the <see cref="ProgressViewModel"/>.
+/// </summary>
+public class ProgressViewModel
 {
-    /// <summary>
-    /// Defines the <see cref="ProgressViewModel"/>.
-    /// </summary>
-    public class ProgressViewModel
-    {
-    }
 }

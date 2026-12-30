@@ -22,54 +22,53 @@
  * ---license-end
  */
 
-namespace ZoeProg.Services
+namespace ZoeProg.Services;
+
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+
+/// <summary>
+/// Defines the <see cref="TaskService"/>.
+/// </summary>
+public class TaskService
 {
-    using System;
-    using System.Threading;
-    using System.Threading.Tasks;
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TaskService"/> class.
+    /// </summary>
+    public TaskService()
+    {
+    }
 
     /// <summary>
-    /// Defines the <see cref="TaskService"/>.
+    /// The StartNew.
     /// </summary>
-    public class TaskService
+    /// <typeparam name="TResult">.</typeparam>
+    /// <param name="function">The function <see cref="Func{TResult}"/>.</param>
+    /// <returns>The <see cref="Task{TResult}"/>.</returns>
+    public Task<TResult> StartNew<TResult>(Func<TResult> function)
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="TaskService"/> class.
-        /// </summary>
-        public TaskService()
-        {
-        }
+        return Task.Factory.StartNew<TResult>(function);
+    }
 
-        /// <summary>
-        /// The StartNew.
-        /// </summary>
-        /// <typeparam name="TResult">.</typeparam>
-        /// <param name="function">The function <see cref="Func{TResult}"/>.</param>
-        /// <returns>The <see cref="Task{TResult}"/>.</returns>
-        public Task<TResult> StartNew<TResult>(Func<TResult> function)
-        {
-            return Task.Factory.StartNew<TResult>(function);
-        }
+    /// <summary>
+    /// The StartNew.
+    /// </summary>
+    /// <param name="action">The action <see cref="Action"/>.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    public Task StartNew(Action action)
+    {
+        throw new NotImplementedException();
+    }
 
-        /// <summary>
-        /// The StartNew.
-        /// </summary>
-        /// <param name="action">The action <see cref="Action"/>.</param>
-        /// <returns>The <see cref="Task"/>.</returns>
-        public Task StartNew(Action action)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The StartNew.
-        /// </summary>
-        /// <param name="action">The action <see cref="Action"/>.</param>
-        /// <param name="cancellationToken">The cancellationToken <see cref="CancellationToken"/>.</param>
-        /// <returns>The <see cref="Task"/>.</returns>
-        public Task StartNew(Action action, CancellationToken cancellationToken)
-        {
-            throw new NotImplementedException();
-        }
+    /// <summary>
+    /// The StartNew.
+    /// </summary>
+    /// <param name="action">The action <see cref="Action"/>.</param>
+    /// <param name="cancellationToken">The cancellationToken <see cref="CancellationToken"/>.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    public Task StartNew(Action action, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
     }
 }

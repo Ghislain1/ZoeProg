@@ -18,33 +18,32 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core.Utils
-{
-    using System.Collections.Generic;
+namespace ZoeProg.Core.Utils;
 
+using System.Collections.Generic;
+
+/// <summary>
+/// Defines the <see cref="DictionaryFlattener"/>.
+/// </summary>
+public static class DictionaryFlattener
+{
     /// <summary>
-    /// Defines the <see cref="DictionaryFlattener"/>.
+    /// The Flatten.
     /// </summary>
-    public static class DictionaryFlattener
+    /// <typeparam name="TCollection">.</typeparam>
+    /// <param name="dictionary">The dictionary <see cref="IDictionary{string, TCollection}"/>.</param>
+    /// <returns>The <see cref="ICollection{string}"/>.</returns>
+    public static ICollection<string> Flatten<TCollection>(IDictionary<string, TCollection> dictionary)
+    where TCollection : IEnumerable<string>
     {
-        /// <summary>
-        /// The Flatten.
-        /// </summary>
-        /// <typeparam name="TCollection">.</typeparam>
-        /// <param name="dictionary">The dictionary <see cref="IDictionary{string, TCollection}"/>.</param>
-        /// <returns>The <see cref="ICollection{string}"/>.</returns>
-        public static ICollection<string> Flatten<TCollection>(IDictionary<string, TCollection> dictionary)
-        where TCollection : IEnumerable<string>
+        var flattenedItems = new List<string>();
+        foreach (string key in dictionary.Keys)
         {
-            var flattenedItems = new List<string>();
-            foreach (string key in dictionary.Keys)
+            foreach (string item in dictionary[key])
             {
-                foreach (string item in dictionary[key])
-                {
-                    flattenedItems.Add(key + ": " + item);
-                }
+                flattenedItems.Add(key + ": " + item);
             }
-            return flattenedItems;
         }
+        return flattenedItems;
     }
 }

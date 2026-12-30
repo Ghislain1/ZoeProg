@@ -22,16 +22,15 @@
  * ---license-end
  */
 
-namespace ZoeProg.ViewModels
+namespace ZoeProg.ViewModels;
+
+/// <summary>
+/// Defines the <see cref="IShellViewModel"/>.
+/// </summary>
+public interface IShellViewModel
 {
     /// <summary>
-    /// Defines the <see cref="IShellViewModel"/>.
+    /// Gets or sets the Title.
     /// </summary>
-    public interface IShellViewModel
-    {
-        /// <summary>
-        /// Gets or sets the Title.
-        /// </summary>
-        string Title { get; set; }
-    }
+    string Title { get; set; }
 }

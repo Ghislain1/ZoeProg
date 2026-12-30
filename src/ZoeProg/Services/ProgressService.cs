@@ -22,6 +22,4 @@
  * ---license-end
  */
 
-namespace ZoeProg.Services
-{
-}
+namespace ZoeProg.Services;

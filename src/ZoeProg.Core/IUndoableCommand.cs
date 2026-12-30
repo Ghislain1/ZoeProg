@@ -18,25 +18,24 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core
+namespace ZoeProg.Core;
+
+using System.Threading.Tasks;
+
+/// <summary>
+/// Defines the <see cref="IUndoableCommand"/>.
+/// </summary>
+public interface IUndoableCommand
 {
-    using System.Threading.Tasks;
+    /// <summary>
+    /// The ExecuteAsync.
+    /// </summary>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task ExecuteAsync();
 
     /// <summary>
-    /// Defines the <see cref="IUndoableCommand"/>.
+    /// The UnExecuteAsync.
     /// </summary>
-    public interface IUndoableCommand
-    {
-        /// <summary>
-        /// The ExecuteAsync.
-        /// </summary>
-        /// <returns>The <see cref="Task"/>.</returns>
-        Task ExecuteAsync();
-
-        /// <summary>
-        /// The UnExecuteAsync.
-        /// </summary>
-        /// <returns>The <see cref="Task"/>.</returns>
-        Task UnExecuteAsync();
-    }
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task UnExecuteAsync();
 }

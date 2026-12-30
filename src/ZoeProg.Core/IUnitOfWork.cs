@@ -18,17 +18,16 @@
  * ---license-end
  */
 
-namespace ZoeProg.Persistence
+namespace ZoeProg.Persistence;
+
+/// <summary>
+/// Defines the <see cref="IUnitOfWork"/>.
+/// </summary>
+public interface IUnitOfWork
 {
     /// <summary>
-    /// Defines the <see cref="IUnitOfWork"/>.
+    /// The SaveChanges.
     /// </summary>
-    public interface IUnitOfWork
-    {
-        /// <summary>
-        /// The SaveChanges.
-        /// </summary>
-        /// <returns>The <see cref="bool"/>.</returns>
-        bool SaveChanges();
-    }
+    /// <returns>The <see cref="bool"/>.</returns>
+    bool SaveChanges();
 }

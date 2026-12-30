@@ -11,16 +11,15 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace ZoeProg.Setting.Views
+namespace ZoeProg.Setting.Views;
+
+/// <summary>
+/// Interaction logic for SettingView.xaml
+/// </summary>
+public partial class SettingView : UserControl
 {
-    /// <summary>
-    /// Interaction logic for SettingView.xaml
-    /// </summary>
-    public partial class SettingView : UserControl
+    public SettingView()
     {
-        public SettingView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }

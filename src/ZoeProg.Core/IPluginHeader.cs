@@ -18,16 +18,15 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core
+namespace ZoeProg.Core;
+
+/// <summary>
+/// Defines the <see cref="IPluginHeader"/>.
+/// </summary>
+public interface IPluginHeader
 {
     /// <summary>
-    /// Defines the <see cref="IPluginHeader"/>.
+    /// Gets the Header.
     /// </summary>
-    public interface IPluginHeader
-    {
-        /// <summary>
-        /// Gets the Header.
-        /// </summary>
-        string Header { get; }
-    }
+    string Header { get; }
 }

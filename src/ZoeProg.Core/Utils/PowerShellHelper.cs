@@ -20,37 +20,36 @@
 
 
 
-namespace ZoeProg.Core.Utils
+namespace ZoeProg.Core.Utils;
+
+using System;
+using System.Diagnostics;
+public static class PowerShellHelper
 {
-    using System;
-    using System.Diagnostics;
-    public static class PowerShellHelper
+    public static void ExecuteCommand(string command, bool asAdmin = false, ProcessWindowStyle windowStyle = ProcessWindowStyle.Hidden)
     {
-        public static void ExecuteCommand(string command, bool asAdmin = false, ProcessWindowStyle windowStyle = ProcessWindowStyle.Hidden)
+        var info = new ProcessStartInfo()
         {
-            var info = new ProcessStartInfo()
-            {
-                FileName = "powershell.exe",
-                Arguments = $"-NoProfile -NoLogo -Command {command}",
-                UseShellExecute = false,
-                WindowStyle = windowStyle
-            };
+            FileName = "powershell.exe",
+            Arguments = $"-NoProfile -NoLogo -Command {command}",
+            UseShellExecute = false,
+            WindowStyle = windowStyle
+        };
 
-            if (asAdmin)
-            {
-                info.Verb = "runas";
-            }
+        if (asAdmin)
+        {
+            info.Verb = "runas";
+        }
 
 
-            using (var process = new Process())
-            {
-                process.StartInfo = info;
-                process.StartInfo.RedirectStandardOutput = true;
+        using (var process = new Process())
+        {
+            process.StartInfo = info;
+            process.StartInfo.RedirectStandardOutput = true;
 
-                process.Start();
-                Debug.WriteLine("Output - {0}", process.StandardOutput.ReadToEnd());
-                process.WaitForExit();
-            }
+            process.Start();
+            Debug.WriteLine("Output - {0}", process.StandardOutput.ReadToEnd());
+            process.WaitForExit();
         }
     }
 }

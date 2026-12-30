@@ -6,10 +6,9 @@
 //  writing by an officer of Ghis. All Rights Reserved.
 // </copyright>
 
-namespace ClassLibrary1
-{
-    public class Class1
-    {
+namespace ClassLibrary1;
 
-    }
+public class Class1
+{
+
 }

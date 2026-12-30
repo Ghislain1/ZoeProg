@@ -18,12 +18,11 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core
+namespace ZoeProg.Core;
+
+/// <summary>
+/// Defines the <see cref="ISettingService"/>.
+/// </summary>
+public interface ISettingService
 {
-    /// <summary>
-    /// Defines the <see cref="ISettingService"/>.
-    /// </summary>
-    public interface ISettingService
-    {
-    }
 }

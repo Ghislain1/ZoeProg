@@ -18,26 +18,25 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core.Models
+namespace ZoeProg.Core.Models;
+
+/// <summary>
+/// Defines the <see cref="LogModel"/>.
+/// </summary>
+public class LogModel
 {
     /// <summary>
-    /// Defines the <see cref="LogModel"/>.
+    /// Gets or sets the Date.
     /// </summary>
-    public class LogModel
-    {
-        /// <summary>
-        /// Gets or sets the Date.
-        /// </summary>
-        public string Date { get; set; }
+    public string Date { get; set; }
 
-        /// <summary>
-        /// Gets or sets the Level.
-        /// </summary>
-        public string Level { get; set; }
+    /// <summary>
+    /// Gets or sets the Level.
+    /// </summary>
+    public string Level { get; set; }
 
-        /// <summary>
-        /// Gets or sets the Message.
-        /// </summary>
-        public string Message { get; set; }
-    }
+    /// <summary>
+    /// Gets or sets the Message.
+    /// </summary>
+    public string Message { get; set; }
 }

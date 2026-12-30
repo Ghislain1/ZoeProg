@@ -992,7 +992,7 @@ dotnet_diagnostic.SA1651.severity = none
 # SA1652: EnableXmlDocumentationOutput
 dotnet_diagnostic.SA1652.severity = none
 csharp_indent_labels = flush_left
-csharp_style_namespace_declarations = block_scoped:silent
+csharp_style_namespace_declarations = file_scoped:error
 csharp_style_prefer_method_group_conversion = true:silent
 csharp_style_prefer_top_level_statements = true:silent
 csharp_style_expression_bodied_methods = false:silent

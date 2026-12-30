@@ -6,15 +6,14 @@
 //  writing by an officer of Ghis. All Rights Reserved.
 // </copyright>
 
-namespace ZoeProg.PlugIns.ApplicationList.Services
-{
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-    using System.Threading.Tasks;
+namespace ZoeProg.PlugIns.ApplicationList.Services;
 
-    public interface IApplicationListService
-    {
-    }
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+public interface IApplicationListService
+{
 }

@@ -18,12 +18,11 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core
+namespace ZoeProg.Core;
+
+/// <summary>
+/// Defines the <see cref="IProgressViewModel"/>.
+/// </summary>
+public interface IProgressViewModel
 {
-    /// <summary>
-    /// Defines the <see cref="IProgressViewModel"/>.
-    /// </summary>
-    public interface IProgressViewModel
-    {
-    }
 }

@@ -18,21 +18,20 @@
  * ---license-end
  */
 
-namespace ZoeProg.Core.Data
+namespace ZoeProg.Core.Data;
+
+/// <summary>
+/// Defines the <see cref="UninstalledPackage"/>.
+/// </summary>
+public class UninstalledPackage
 {
     /// <summary>
-    /// Defines the <see cref="UninstalledPackage"/>.
+    /// Gets or sets the Title.
     /// </summary>
-    public class UninstalledPackage
-    {
-        /// <summary>
-        /// Gets or sets the Title.
-        /// </summary>
-        public string Title { get; set; }
+    public string Title { get; set; }
 
-        /// <summary>
-        /// Gets or sets the Version.
-        /// </summary>
-        public string Version { get; set; }
-    }
+    /// <summary>
+    /// Gets or sets the Version.
+    /// </summary>
+    public string Version { get; set; }
 }
