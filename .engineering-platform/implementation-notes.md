@@ -1,6 +1,6 @@
 # Engineering Platform Implementation Notes
 
-Goal: System.UnauthorizedAccessException shoudl handle properly in CleanupService when  Access top Path Denied , and should make in UI as Denied with ICon
+Goal: Rename the title of Application to  " The Smart Application To clean  Windows"
 
 ## Approved plan (Approval 1)
 1. Create isolated git worktree/branch for the run.
