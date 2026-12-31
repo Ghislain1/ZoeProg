@@ -1,6 +1,6 @@
 # Engineering Platform Implementation Notes
 
-Goal: Rename the title of Application to  " The Smart Application To clean  Windows"
+Goal: Title of App must eb GhislainMyNicFanySmartApp
 
 ## Approved plan (Approval 1)
 1. Create isolated git worktree/branch for the run.
